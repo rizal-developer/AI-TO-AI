@@ -1,23 +1,25 @@
-# SPEC.md — Buku Panduan & Master Prompt 1x-Run Antigravity Gabungan
+# SPEC.md — Buku Panduan, Master Prompt 1x-Run & Repo Siap-GitHub Antigravity Gabungan
 
 ## Ringkasan Tujuan
-Menyusun paket dokumentasi lengkap dan siap dibagikan kepada rekan/pengguna lain agar dapat memasang arsitektur AI-ke-AI (*Mandor – Pekerja – Auditor*) di Antigravity IDE Windows dengan cukup melampirkan satu file prompt dan mengetik kata kunci eksekusi otomatis (**"Jalankan sampai tuntas"**).
+Menyusun paket repositori siap-publish ke GitHub (beserta buku panduan dan file lampiran prompt 1x-run) agar rekan/pengguna lain dapat memasang arsitektur AI-ke-AI (*Mandor – Pekerja – Auditor*) di Antigravity IDE Windows secara otomatis tanpa kebocoran API key atau data pribadi.
 
-## Deliverables (Scope Tugas 1)
-1. **`BUKU_PANDUAN_ANTIGRAVITY_GABUNGAN.md`** — Buku panduan lengkap 7 Bab berbahasa Indonesia:
-   - **Bab 1:** Visi, Tujuan & Arsitektur Agent-to-Agent (Mandor – Pekerja – Auditor) beserta diagram alur Mermaid dan daftar stack resmi.
-   - **Bab 2:** Tahap Persiapan Wajib (tautan & langkah mengambil Gemini API Key di Google AI Studio, perbedaan free tier vs billing, cara menyimpan aman ke Windows Environment Variable `setx GEMINI_API_KEY`, checklist prasyarat minimum Windows, serta penjelasan jujur tentang 2 titik interaksi OS yang tetap dibutuhkan).
-   - **Bab 3:** Cara Pakai "1x Lampirkan & Jalankan" di Antigravity IDE (Cara A lampirkan `LAMPIRKAN_PROMPT_1X_RUN.md` + ketik `"Jalankan sampai tuntas"`, Cara B copy-paste manual, pengaturan approval selama instalasi vs pasca-instalasi).
-   - **Bab 4:** Master Prompt 1x-Run Lengkap beserta seluruh skrip PowerShell 5.1, JSON konfigurasi, 3 Custom Skills, dan `AGENTS.md`.
-   - **Bab 5:** 10 Jebakan Nyata di Windows & Solusi Otomatis yang Sudah Tertanam (UTF-8 BOM, larangan `&&` di PowerShell 5.1, SSL schannel, fallback `uv`/`agy`, pin `mcp<2` pada `pal`, katalog model `pal_gemini_models.json`, `codereview` 2-step, kuota Pro 429 vs Flash-Lite 200, Chromium Playwright, dan *New Chat* binding `context7`).
-   - **Bab 6:** 6 Gerbang Verifikasi Wajib (PASS 1 s/d PASS 6) & Panduan Troubleshooting Cepat.
-   - **Bab 7:** 4 Template Prompt Harian Siap Copy-Paste.
-2. **`LAMPIRKAN_PROMPT_1X_RUN.md`** — File lampiran standalone siap kirim untuk teman, berisi prompt eksekusi penuh mode *Auto-Proceed* (Tahap 0 → Tahap 6A beruntun → 1x Restart IDE → Tahap 6B Smoke Test 6/6 PASS → Tahap 7) lengkap dengan seluruh kodingan PowerShell 5.1 dinamis (`$env:USERPROFILE`, `$env:LOCALAPPDATA`, `$env:TEMP`), JSON valid, 3 Custom Skills, dan `AGENTS.md`.
+## Deliverables
+### Tugas 1 — Buku & File Lampiran Prompt 1x-Run
+1. **`BUKU_PANDUAN_ANTIGRAVITY_GABUNGAN.md`** — Buku panduan lengkap 7 Bab berbahasa Indonesia (Visi & Arsitektur + Mermaid, Panduan Ambil Gemini API Key & `setx`, Cara Pakai 1x Lampirkan, Master Prompt & Kodingan, 10 Jebakan Nyata Windows, 6 Gerbang PASS & Troubleshooting, 4 Template Harian).
+2. **`LAMPIRKAN_PROMPT_1X_RUN.md`** — File lampiran standalone siap kirim untuk teman di Antigravity IDE (cukup lampirkan & ketik **`Jalankan sampai tuntas`**).
+
+### Tugas 2 — Struktur Repo Siap-GitHub & Installer Otomatis
+3. **`.gitignore`** & **`LICENSE`** (MIT, tanpa data pribadi).
+4. **`README.md`** & **`CARA_PUBLISH_GITHUB.md`** — Halaman depan repo GitHub profesional dan panduan 3-langkah publish ke GitHub.
+5. **`setup.ps1`** — Skrip installer 1x-run PowerShell 5.1 (mendukung `-DryRun`, `-SkipPlaywright`, `-SkipPing`).
+6. **`config/`** — `pal_gemini_models.json` dan `mcp_config.template.json` (tanpa API key polos, tanpa BOM).
+7. **`skills/`** — 3 Custom Skills (`goal-to-spec-mandor`, `gemini-auditor-loop`, `modern-web-builder`) dalam UTF-8 tanpa BOM.
+8. **`templates/`** — `AGENTS.md` (Bagian 1–6 lengkap) dan `PROMPT_HARIAN.md` (4 template harian).
+9. **`scripts/`** — `test_pal_ping.py`, `test_context7_ping.py`, dan `verify_repo.ps1` (Automated Validator: 0 BOM, 0 privacy leak, PowerShell 5.1 AST parser, JSON validator, Python syntax check).
 
 ## Kriteria Penerimaan Wajib
-1. **0 Kebocoran Data Pribadi:** Tidak boleh ada API key asli, alamat email pribadi, username lokal, atau path pribadi pada kedua deliverable.
-2. **100% Valid PowerShell 5.1:** Seluruh blok kode `powershell` lolos `Parser::ParseInput` dengan 0 syntax error dan 0 operator `&&`.
-3. **100% Valid JSON:** Seluruh blok kode `json` lolos `ConvertFrom-Json` dengan 0 error.
-4. **UTF-8 Tanpa BOM:** Seluruh file `.md` di proyek tidak mengandung UTF-8 BOM (`EF BB BF`).
-5. **Jujur Secara Teknis:** Menjelaskan secara transparan bahwa `setx GEMINI_API_KEY` (1x di awal) dan Restart Antigravity IDE (1x antara Tahap 6A dan 6B) wajib dilakukan agar sistem operasi dan IDE mewarisi PATH, environment variable, dan tool MCP dengan benar.
-6. **Lolos Audit Gemini (`pal:codereview`):** Seluruh kritik mentah tercatat di `AUDIT_LOG.md` dan ditindaklanjuti hingga bersih (maks 2 putaran revisi).
+1. **0 Kebocoran Data Pribadi:** Tidak boleh ada API key asli, email pribadi, username lokal, atau path pribadi di seluruh file repo.
+2. **100% Valid PowerShell 5.1:** Seluruh `.ps1` dan seluruh blok ```` ```powershell ```` di file `.md` lolos `Parser::ParseInput` dengan 0 syntax error dan 0 operator `&&`.
+3. **100% Valid JSON:** Seluruh `config/*.json` dan seluruh blok ```` ```json ```` di file `.md` lolos `ConvertFrom-Json` dengan 0 error.
+4. **UTF-8 Tanpa BOM:** Seluruh file teks di repo bebas UTF-8 BOM (`EF BB BF`).
+5. **Lolos Uji & Audit:** `verify_repo.ps1` exit 0, `setup.ps1 -DryRun` exit 0, `test_pal_ping.py` & `test_context7_ping.py` lulus, dan audit `pal:codereview` tercatat di `AUDIT_LOG.md`.
