@@ -1,0 +1,22 @@
+# Secrets & API Keys
+.env
+.env.*
+*.key
+*.pem
+*secret*
+
+# Backups & Test Artifacts
+_backup/
+.playwright-mcp/
+antigravity-setup-backup/
+
+# Python & Node
+__pycache__/
+*.py[cod]
+*.log
+node_modules/
+
+# OS & Editor Temp
+.DS_Store
+Thumbs.db
+desktop.ini

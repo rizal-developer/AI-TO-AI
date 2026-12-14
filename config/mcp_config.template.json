@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "pal": {
+      "command": "C:\\Users\\NAMA_USER\\.local\\bin\\uvx.exe",
+      "args": [
+        "--native-tls",
+        "--with",
+        "mcp<2",
+        "--from",
+        "git+https://github.com/BeehiveInnovations/pal-mcp-server.git",
+        "pal-mcp-server"
+      ],
+      "env": {
+        "DEFAULT_MODEL": "gemini-3.5-flash-lite",
+        "GEMINI_MODELS_CONFIG_PATH": "C:\\Users\\NAMA_USER\\.gemini\\config\\pal_gemini_models.json"
+      }
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
