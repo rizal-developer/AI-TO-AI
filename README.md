@@ -35,8 +35,8 @@ flowchart LR
 Clone repo ini lalu jalankan installer resmi:
 
 ```powershell
-git clone --depth 1 https://github.com/USERNAME_GITHUB/antigravity-gabungan.git "$env:USERPROFILE\antigravity-gabungan"
-Set-Location "$env:USERPROFILE\antigravity-gabungan"
+git clone --depth 1 https://github.com/rizal-developer/AI-TO-AI.git "$env:USERPROFILE\AI-TO-AI"
+Set-Location "$env:USERPROFILE\AI-TO-AI"
 .\setup.ps1
 ```
 
