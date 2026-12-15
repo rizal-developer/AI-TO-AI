@@ -2,6 +2,23 @@
 
 Paket lengkap untuk membangun tim AI **Mandor – Pekerja – Auditor** di dalam **Antigravity IDE (Windows PowerShell 5.1)** — cukup dengan **1x pasang** atau **melampirkan 1 file prompt**.
 
+## Apa Fungsi Sistem Ini? (Analogi Membangun Rumah)
+
+Bayangkan Anda ingin **membangun rumah**, tetapi Anda bukan tukang bangunan dan tidak mengerti istilah teknik konstruksi:
+- Kalau Anda menyuruh satu AI langsung membangun dari nol tanpa rencana, sering kali temboknya miring, pakai material kedaluwarsa, lalu mengaku *"rumah sudah jadi"* padahal pintunya macet.
+
+Sistem ini mengubah **Antigravity IDE** menjadi **tim konstruksi AI yang saling mengawasi**:
+
+| Peran di Sistem | Analogi Membangun Rumah | Cara Kerjanya Secara Sederhana |
+|---|---|---|
+| **Anda (Pengguna)** | **Pemilik Rumah** | Cukup bercerita dalam bahasa sehari-hari: *"Saya mau buat website katalog jasa videografi dengan tombol pesan WhatsApp."* |
+| **Mandor** (`BMAD` / `goal-to-spec-mandor`) | **Arsitek & Mandor Proyek** | Tidak langsung ngoding. Ia bertanya 3–5 hal dulu (warna, halaman, fitur), lalu menggambar denah (`SPEC.md` / `_bmad-output/`) dan memecah pekerjaan menjadi daftar tugas berurutan (`TASKS.md`). |
+| **Pekerja** (`Antigravity` + `Context7`) | **Tukang Ahli** | Sebelum bekerja, ia selalu mencadangkan titik aman (**Git Checkpoint**), membuka buku panduan teknis edisi terbaru lewat **Context7** (agar bebas kode usang), lalu mengerjakan **1 tugas saja** per sesi. |
+| **Auditor** (`PAL Gemini` + `Playwright`) | **Inspektor Kualitas Independen** | Setelah 1 tugas selesai, kode diperiksa oleh **AI lain (Gemini)** lewat **PAL MCP**, seluruh kritik mentahnya dicatat transparan di **`AUDIT_LOG.md`**, lalu website dibuka di browser sungguhan lewat **Playwright** untuk memastikan **0 error** (maksimal 2 putaran revisi). |
+| **Sabuk Pengaman** (`AGENTS.md`) | **Aturan Keselamatan Kerja (K3)** | Melarang AI menghapus folder proyek, me-reset Git paksa, atau memotong kode lama sembarangan. |
+
+**Hasilnya:** Anda tidak perlu mengetik prompt teknis yang rumit — cukup berikan tujuan akhir, pantau hasil per tugas, dan pastikan setiap bagian sudah lolos audit sebelum lanjut ke tugas berikutnya.
+
 ## Alur Kerja Mandor – Pekerja – Auditor
 
 ```mermaid
