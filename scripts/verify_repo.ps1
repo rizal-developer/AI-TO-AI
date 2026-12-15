@@ -15,8 +15,12 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $textFiles = Get-ChildItem -Path $repoRoot -Recurse -File | Where-Object {
   $_.FullName -notmatch '\\\.git\\' -and
   $_.FullName -notmatch '\\__pycache__\\' -and
+  $_.FullName -notmatch '\\node_modules\\' -and
+  $_.FullName -notmatch '\\dist\\' -and
+  $_.FullName -notmatch '\\\.playwright-mcp\\' -and
   $_.Name -ne 'AUDIT_LOG.md' -and
-  ($_.Extension -in @('.md', '.json', '.ps1', '.py', '.gitignore') -or $_.Name -in @('LICENSE', '.gitignore'))
+  $_.Name -ne 'package-lock.json' -and
+  ($_.Extension -in @('.md', '.json', '.ps1', '.py', '.js', '.mjs', '.ts', '.tsx', '.css', '.html', '.sh', '.bat', '.jsonl', '.example', '.gitignore') -or $_.Name -in @('LICENSE', '.gitignore', '.env.example'))
 }
 
 $errors = New-Object System.Collections.Generic.List[string]

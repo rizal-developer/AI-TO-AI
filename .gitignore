@@ -1,6 +1,7 @@
 # Secrets & API Keys
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 *secret*
@@ -15,6 +16,7 @@ __pycache__/
 *.py[cod]
 *.log
 node_modules/
+dist/
 
 # OS & Editor Temp
 .DS_Store

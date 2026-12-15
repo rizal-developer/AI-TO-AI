@@ -7,11 +7,17 @@ Menjalankan pemeriksaan dan simulasi tanpa mengubah file atau konfigurasi di PC.
 Melewati pengunduhan browser Chromium Playwright.
 .PARAMETER SkipPing
 Melewati uji ping live ke MCP PAL dan Context7.
+.PARAMETER SkipOffice
+Melewati instalasi dan peluncuran otomatis dashboard web Live AI Office 3D.
+.PARAMETER NoOpenBrowser
+Menyalakan server Live AI Office 3D tanpa membuka browser otomatis.
 #>
 param(
   [switch]$DryRun,
   [switch]$SkipPlaywright,
-  [switch]$SkipPing
+  [switch]$SkipPing,
+  [switch]$SkipOffice,
+  [switch]$NoOpenBrowser
 )
 
 $ErrorActionPreference = 'Stop'
@@ -94,6 +100,9 @@ if ($DryRun) {
     'skills\goal-to-spec-mandor\SKILL.md',
     'skills\gemini-auditor-loop\SKILL.md',
     'skills\modern-web-builder\SKILL.md',
+    'skills\smooth-cozy-canvas-art\SKILL.md',
+    'live-ai-office\package.json',
+    'start-office.ps1',
     'templates\AGENTS.md',
     'templates\PROMPT_HARIAN.md',
     'scripts\test_pal_ping.py',
@@ -245,7 +254,7 @@ git -c http.sslBackend=openssl clone --depth 1 https://github.com/vercel-labs/ag
 if ($LASTEXITCODE -ne 0) { throw "Gagal clone vercel-labs/agent-skills." }
 Copy-Item -Path "$vercelTemp\skills\*" -Destination "$skillsDest\" -Recurse -Force
 
-foreach ($skillName in @('goal-to-spec-mandor', 'gemini-auditor-loop', 'modern-web-builder')) {
+foreach ($skillName in @('goal-to-spec-mandor', 'gemini-auditor-loop', 'modern-web-builder', 'smooth-cozy-canvas-art')) {
   $srcSkill = Join-Path $repoRoot "skills\$skillName\SKILL.md"
   $dstDir = Join-Path $skillsDest $skillName
   New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
@@ -294,8 +303,82 @@ if (-not $SkipPing) {
   }
 }
 
-Write-Step "SETUP TAHAP 0-6A SELESAI"
+if (-not $SkipOffice) {
+  Write-Step "TAHAP 6B: Instalasi, Build & Peluncuran Otomatis Live AI Office 3D"
+  $officeDir = Join-Path $repoRoot "live-ai-office"
+  if (Test-Path (Join-Path $officeDir "package.json")) {
+    if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+      Write-Output "Node.js belum ditemukan, instalasi Live AI Office 3D dilewati. Pasang Node.js v20+ lalu jalankan .\start-office.ps1."
+    } else {
+      Push-Location $officeDir
+      try {
+        if (-not (Test-Path (Join-Path $officeDir "node_modules\express"))) {
+          Write-Output "Memasang dependensi Live AI Office 3D & membangun frontend (npm install)..."
+          cmd /c "npm install --no-audit --no-fund 2>&1"
+          if ($LASTEXITCODE -ne 0) { throw "npm install pada live-ai-office gagal." }
+        } elseif (-not (Test-Path (Join-Path $officeDir "dist\index.html"))) {
+          Write-Output "Membangun frontend Live AI Office 3D..."
+          cmd /c "npm run build 2>&1"
+          if ($LASTEXITCODE -ne 0) { throw "npm run build pada live-ai-office gagal." }
+        } else {
+          Write-Output "Dependensi dan build Live AI Office 3D sudah siap."
+        }
+      } finally {
+        Pop-Location
+      }
+
+      $officeUrl = $null
+      for ($p = 3030; $p -le 3035; $p++) {
+        try {
+          $hc = Invoke-RestMethod -Uri ("http://127.0.0.1:{0}/api/health" -f $p) -TimeoutSec 2 -ErrorAction Stop
+          if ($hc.ok -and $hc.service -eq 'live-ai-office') {
+            $officeUrl = "http://127.0.0.1:$p"
+            Write-Output "Server Live AI Office 3D sudah aktif di $officeUrl"
+            break
+          }
+        } catch {
+          # port belum aktif
+        }
+      }
+
+      if (-not $officeUrl) {
+        Write-Output "Menyalakan server lokal Live AI Office 3D di background..."
+        $logOut = Join-Path $officeDir "office-server.log"
+        Start-Process -FilePath "node" -ArgumentList @("server/index.js") -WorkingDirectory $officeDir -WindowStyle Hidden -RedirectStandardOutput $logOut -RedirectStandardError (Join-Path $officeDir "office-server.err.log") | Out-Null
+
+        for ($try = 0; $try -lt 15; $try++) {
+          Start-Sleep -Seconds 1
+          for ($p = 3030; $p -le 3045; $p++) {
+            try {
+              $hc = Invoke-RestMethod -Uri ("http://127.0.0.1:{0}/api/health" -f $p) -TimeoutSec 2 -ErrorAction Stop
+              if ($hc.ok -and $hc.service -eq 'live-ai-office') {
+                $officeUrl = "http://127.0.0.1:$p"
+                break
+              }
+            } catch {
+              # tunggu server siap
+            }
+          }
+          if ($officeUrl) { break }
+        }
+      }
+
+      if ($officeUrl) {
+        Write-Output "Live AI Office 3D aktif dan sehat di: $officeUrl"
+        if (-not $NoOpenBrowser) {
+          Write-Output "Membuka Live AI Office 3D di browser default..."
+          Start-Process $officeUrl | Out-Null
+        }
+      } else {
+        Write-Output "Peringatan: Server belum merespons dalam 15 detik. Anda bisa jalankan manual lewat .\start-office.ps1"
+      }
+    }
+  }
+}
+
+Write-Step "SETUP TAHAP 0-6B SELESAI"
 Write-Output "Langkah terakhir untuk Anda:"
-Write-Output "1. Tutup penuh dan buka ulang Antigravity IDE (1x Restart)."
-Write-Output "2. Pastikan di Manage MCP Servers: pal, context7, dan playwright aktif."
-Write-Output "3. Buka folder $smokeDir di New Chat, lalu ketik: Lanjutkan Tahap 6B Smoke Test"
+Write-Output "1. Jika ingin menjalankan dashboard 3D Live AI Office kapan saja, jalankan .\start-office.ps1 (atau klik start-office.bat)."
+Write-Output "2. Tutup penuh dan buka ulang Antigravity IDE (1x Restart)."
+Write-Output "3. Pastikan di Manage MCP Servers: pal, context7, dan playwright aktif."
+Write-Output "4. Buka folder $smokeDir di New Chat, lalu ketik: Lanjutkan Tahap 6B Smoke Test"

@@ -1,0 +1,33 @@
+{
+  "name": "live-ai-office",
+  "version": "1.2.0",
+  "description": "Ruang AI · Cozy 3D Live AI Office — 360-Degree Natural Virtual Studio & Transparent AI-to-AI Audit Dashboard",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/build.mjs",
+    "dev:server": "node server/index.js",
+    "dev:client": "vite",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/launch.mjs",
+    "start:server": "node server/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.3",
+    "@types/three": "^0.176.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
